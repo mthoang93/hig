@@ -1,0 +1,23 @@
+manifest:
+  self:
+    path: hig
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: github
+      url-base: https://github.com
+
+  projects:
+    # Zephyr itself (imports all official Zephyr modules/HALs, tool repos, etc.)
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.2.0
+      import: true         # bring in Zephyr's dependencies automatically
+
+    # Embedded Template Library (ETL) as a Zephyr module
+    - name: etl
+      remote: github
+      repo-path: ETLCPP/etl
+      path: modules/lib/etl
+      revision: 20.43.4
